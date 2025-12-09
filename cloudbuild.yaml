@@ -1,0 +1,37 @@
+steps:
+  # Etapa 1: Compilar a imagem Docker
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/meja_back', '.']
+
+  # Etapa 2: Fazer push da imagem para o Google Container Registry (GCR)
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/meja_back']
+
+  # Etapa 3: Fazer o deploy no Cloud Run
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args: [
+      'run', 'deploy', 'meja-back-service',
+      '--image', 'gcr.io/$PROJECT_ID/meja_back',
+      '--platform', 'managed',
+      '--region', 'us-central1', # Ajuste para a região desejada
+      '--port', '8080',
+      '--allow-unauthenticated'
+    ]
+
+# Tempo máximo para o build (ajustar se necessário)
+timeout: '900s'
+
+# Substituir variáveis de ambiente conforme necessário
+substitutions:
+  _SPRING_APP_NAME: 'meja_back'
+  _FIRESTORE_PROJECT_ID: '$PROJECT_ID'
+  _REGION: 'global'  # Ajuste a região se necessário
+
+# Configurar imagens para serem armazenadas em cache
+images:
+  - 'gcr.io/$PROJECT_ID/meja_back'
+
+options:
+  defaultLogsBucketBehavior: 'REGIONAL_USER_OWNED_BUCKET'
+
+

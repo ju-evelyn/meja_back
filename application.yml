@@ -1,0 +1,10 @@
+server:
+  port: 8080
+spring:
+  cloud:
+    gcp:
+      firestore:
+        enabled: true
+        project-id: meja-app-434716
+
+

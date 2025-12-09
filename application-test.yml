@@ -1,0 +1,7 @@
+firebase:
+  enable: false
+spring:
+  cloud:
+    gcp:
+      firestore:
+        enabled: false
